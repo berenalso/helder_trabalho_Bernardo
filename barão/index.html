@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal de Suporte Técnico e Diagnóstico de Sistemas</title>
+</head>
+<body id="topo">
+
+    <header>
+        <h1>Portal de Suporte Técnico Avançado</h1>
+        <p>Sistema Centralizado de Diagnóstico e Monitoramento de Infraestrutura</p>
+        
+        <nav>
+            <h2>Navegação Principal</h2>
+            <ul>
+                <li><a href="#diagnostico">Abertura de Chamado</a></li>
+                <li><a href="#infraestrutura">Status de Infraestrutura</a></li>
+                <li><a href="#documentacao">Documentação e Comandos</a></li>
+                <li><a href="#faq">FAQ Técnico</a></li>
+                <li><a href="#links-externos">Recursos Externos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="status-geral">
+            <h2>Status em Tempo Real do Servidor</h2>
+            <p>
+                Carga de Processamento (CPU): 
+                <meter value="0.65" min="0" max="1" low="0.3" high="0.8" optimum="0.2">65%</meter>
+            </p>
+            <p>
+                Uso de Memória RAM: 
+                <meter value="42" min="0" max="100" units="percent">42%</meter>
+            </p>
+            <p>
+                Progresso da Manutenção Semanal: 
+                <progress value="75" max="100">75%</progress>
+            </p>
+        </section>
+
+        <hr>
+
+        <section id="diagnostico">
+            <article>
+                <h2>Abertura de Chamado de Diagnóstico</h2>
+                <form action="#" method="post">
+                    <fieldset>
+                        <legend>Dados do Solicitante e Dispositivo</legend>
+                        
+                        <p>
+                            <label for="nome">Nome Completo:</label><br>
+                            <input type="text" id="nome" name="nome" required placeholder="Ex: João Silva">
+                        </p>
+
+                        <p>
+                            <label for="email">E-mail Corporativo:</label><br>
+                            <input type="email" id="email" name="email" required placeholder="usuario@empresa.com.br">
+                        </p>
+
+                        <p>
+                            <label for="ip">Endereço IP do Host (IPv4):</label><br>
+                            <input type="text" id="ip" name="ip" required 
+                                   pattern="^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$"
+                                   placeholder="192.168.0.1">
+                            <small>(Formato: 000.000.0.0)</small>
+                        </p>
+
+                        <p>
+                            <label for="data">Data da Ocorrência:</label><br>
+                            <input type="date" id="data" name="data" required>
+                        </p>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Especificações do Problema</legend>
+                        
+                        <p>Prioridade de Atendimento:</p>
+                        <input type="radio" id="baixa" name="prioridade" value="baixa">
+                        <label for="baixa">Baixa</label>
+                        <input type="radio" id="media" name="prioridade" value="media" checked>
+                        <label for="media">Média</label>
+                        <input type="radio" id="alta" name="prioridade" value="alta">
+                        <label for="alta">Alta (Crítico)</label>
+
+                        <p>
+                            <label for="categoria">Categoria do Incidente:</label><br>
+                            <select id="categoria" name="categoria" required>
+                                <optgroup label="Hardware">
+                                    <option value="periferico">Falha de Periférico</option>
+                                    <option value="energia">Problemas de Energia</option>
+                                </optgroup>
+                                <optgroup label="Software/Rede">
+                                    <option value="so">Erro de Sistema Operacional</option>
+                                    <option value="vpn">Queda de VPN</option>
+                                    <option value="db">Lentidão em Banco de Dados</option>
+                                </optgroup>
+                            </select>
+                        </p>
+
+                        <p>
+                            <label for="erro-comum">Código de Erro Conhecido:</label><br>
+                            <input type="text" id="erro-comum" name="erro-comum" list="lista-erros">
+                            <datalist id="lista-erros">
+                                <option value="Error 404: Not Found">
+                                <option value="Error 500: Internal Server Error">
+                                <option value="Timeout: Connection Refused">
+                                <option value="BSOD: Blue Screen of Death">
+                            </datalist>
+                        </p>
+
+                        <p>
+                            <label for="descricao">Descrição Detalhada:</label><br>
+                            <textarea id="descricao" name="descricao" rows="4" cols="50" placeholder="Descreva o comportamento do sistema..."></textarea>
+                        </p>
+                    </fieldset>
+
+                    <p>
+                        <button type="submit">Enviar Diagnóstico para Nível 2</button>
+                        <button type="reset">Limpar Formulário</button>
+                    </p>
+                </form>
+            </article>
+        </section>
+
+        <hr>
+
+        <section id="infraestrutura">
+            <h2>Controle de Infraestrutura e Chamados Ativos</h2>
+            <table border="1">
+                <caption>Relatório Consolidado de Ativos e Status de Tickets</caption>
+                <thead>
+                    <tr>
+                        <th rowspan="2">ID do Servidor</th>
+                        <th colspan="2">Localização e Responsável</th>
+                        <th rowspan="2">Prioridade</th>
+                        <th rowspan="2">Status Atual</th>
+                    </tr>
+                    <tr>
+                        <th>Data Center</th>
+                        <th>Técnico Responsável</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>SRV-001</td>
+                        <td>São Paulo - A1</td>
+                        <td>Eng. Ricardo Alencar</td>
+                        <td><mark>Crítica</mark></td>
+                        <td>Offline</td>
+                    </tr>
+                    <tr>
+                        <td>SRV-042</td>
+                        <td>Rio de Janeiro - B2</td>
+                        <td>Analista Marina Silva</td>
+                        <td>Média</td>
+                        <td>Operacional</td>
+                    </tr>
+                    <tr>
+                        <td>SRV-099</td>
+                        <td>Curitiba - C3</td>
+                        <td>Analista Fábio Lima</td>
+                        <td>Baixa</td>
+                        <td>Em Manutenção</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4">Total de Servidores Monitorados</td>
+                        <td>03</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <hr>
+
+        <section id="links-externos">
+            <h2>Documentação Externa Oficial</h2>
+            <p>Para mais informações, consulte as fontes oficiais:</p>
+            <ul>
+                <li><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank">Documentação MDN Web Docs (HTML)</a></li>
+                <li><a href="https://www.w3.org/TR/html5/" target="_blank">W3C HTML5 Specification</a></li>
+                <li><a href="https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands" target="_blank">Microsoft Command Line Reference</a></li>
+            </ul>
+        </section>
+
+        <p><a href="#topo">↑ Voltar ao topo da página</a></p>
+    </main>
+
+    <footer>
+        <hr>
+        <p>Desenvolvido por: <strong>Bernardo Libardi</strong> | Turma: <strong>62.2</strong></p>
+    </footer>
+
+</body>
+</html>
